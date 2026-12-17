@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dikshant Arun Sable — Front-End Developer</title>
+  <meta name="description" content="Portfolio of Dikshant Arun Sable — Front-End Developer & Wipro Branch Server Administrator in Mumbai building responsive web interfaces with HTML5, CSS3, JavaScript, React, and Bootstrap." />
+  <meta property="og:title" content="Dikshant Arun Sable — Front-End Developer" />
+  <meta property="og:description" content="Responsive web interfaces, React & Bootstrap projects, and enterprise IT infrastructure experience at Wipro." />
+  <meta property="og:image" content="https://dikshantarunsable.github.io/My-Portfolio/assets/profile.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/profile.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --peach: #F3CEAE;
+      --ink: #111111;
+      --lime: #82F97B;
+      --sky: #8BE0F7;
+      --lilac: #E3A6FA;
+      --yellow: #FFE66D;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .neo-border { border: 1.5px solid #111111; }
+    .neo-shadow { box-shadow: 4px 4px 0px #111111; }
+    .neo-shadow-sm { box-shadow: 2.5px 2.5px 0px #111111; }
+    .neo-card {
+      border: 1.5px solid #111111;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .neo-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #111111;
+    }
+    .neo-pill-btn {
+      border: 1.5px solid #111111;
+      transition: all 0.16s ease;
+    }
+    .neo-pill-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 3px 3px 0px #111111;
+    }
+    .neo-pill-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0px 0px 0px #111111;
+    }
+    /* Bottom Nav Active State */
+    .bottom-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 9999px;
+      color: #111111;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+    .bottom-nav-item .nav-label {
+      display: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .bottom-nav-item.active {
+      background-color: var(--lime);
+      border-color: #111111;
+      box-shadow: 2px 2px 0px #111111;
+      padding: 10px 16px;
+    }
+    .bottom-nav-item.active .nav-label {
+      display: inline-block;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #resumeModalContent, #resumeModalContent * { visibility: visible; }
+      #resumeModalContent { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="pb-28 md:pb-16">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-[1.5px] border-[#111111]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full overflow-hidden neo-border neo-shadow-sm bg-[#F3CEAE] shrink-0">
+          <img src="assets/profile.jpg" alt="Dikshant Arun Sable" width="48" height="48" class="w-full h-full object-cover object-top" />
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base sm:text-lg tracking-tight group-hover:underline">Dikshant Sable</div>
+          <div class="text-xs font-medium text-neutral-600">Front-End Developer · Mumbai</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2">
+        <a href="#home" class="desktop-nav px-4 py-2 rounded-full text-sm font-semibold neo-pill-btn bg-[#82F97B]" data-section="home">Home</a>
+        <a href="#projects" class="desktop-nav px-4 py-2 rounded-full text-sm font-semibold neo-pill-btn bg-white" data-section="projects">Projects</a>
+        <a href="#experience" class="desktop-nav px-4 py-2 rounded-full text-sm font-semibold neo-pill-btn bg-white" data-section="experience">Experience</a>
+        <a href="#contact" class="desktop-nav px-4 py-2 rounded-full text-sm font-semibold neo-pill-btn bg-white" data-section="contact">Contact</a>
+      </nav>
+
+      <button type="button" onclick="openResumeModal()" class="neo-pill-btn bg-[#82F97B] px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 shrink-0">
+        <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Resume</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 space-y-16 sm:space-y-20">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Main Peach Card -->
+        <div class="lg:col-span-7 bg-[#F3CEAE] neo-border neo-shadow rounded-[32px] p-6 sm:p-10 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 bg-white neo-border px-3.5 py-1.5 rounded-full text-xs font-bold">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#82F97B] border border-[#111111]"></span>
+              Andheri East, Mumbai, India
+            </div>
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight">
+              Hi, I'm <br class="hidden sm:block" />Dikshant Sable.
+            </h1>
+            <p class="text-base sm:text-lg text-neutral-800 font-medium max-w-xl leading-relaxed">
+              Front-End Developer building responsive web interfaces with <span class="font-bold">HTML5, CSS3, JavaScript, React &amp; Bootstrap</span> — backed by enterprise IT infrastructure &amp; server administration experience at Wipro.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-[#8BE0F7] neo-border px-3.5 py-1.5 rounded-full text-xs font-bold">React &amp; JS</span>
+            <span class="bg-[#E3A6FA] neo-border px-3.5 py-1.5 rounded-full text-xs font-bold">Bootstrap</span>
+            <span class="bg-[#FFE66D] neo-border px-3.5 py-1.5 rounded-full text-xs font-bold">REST APIs</span>
+            <span class="bg-white neo-border px-3.5 py-1.5 rounded-full text-xs font-bold">Server Admin</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" class="neo-pill-btn bg-[#82F97B] px-6 py-3.5 rounded-full font-bold text-sm flex items-center gap-2">
+              View Projects
+              <i data-lucide="arrow-down-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+            <button type="button" onclick="openResumeModal()" class="neo-pill-btn bg-white px-6 py-3.5 rounded-full font-bold text-sm flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              Open Full Resume
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Profile Photo & Quick Stats Card -->
+        <div class="lg:col-span-5 bg-white neo-border neo-shadow rounded-[32px] p-6 flex flex-col justify-between gap-5">
+          <div class="relative rounded-[24px] overflow-hidden neo-border bg-[#F3CEAE] aspect-[4/3] sm:aspect-square lg:aspect-[4/3.6]">
+            <img src="assets/profile.jpg" alt="Dikshant Arun Sable Portrait" width="600" height="540" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-top" />
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="bg-[#82F97B] neo-border px-3 py-1 rounded-full text-xs font-bold">Wipro · 2023–2026</span>
+              <span class="bg-white neo-border px-3 py-1 rounded-full text-xs font-bold">B.E. Electronics · 7.4 GPA</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-[#8BE0F7]/40 neo-border rounded-2xl p-3">
+              <div class="font-display font-bold text-2xl">2</div>
+              <div class="text-[11px] font-bold text-neutral-700">Wipro Roles</div>
+            </div>
+            <div class="bg-[#E3A6FA]/40 neo-border rounded-2xl p-3">
+              <div class="font-display font-bold text-2xl">6</div>
+              <div class="text-[11px] font-bold text-neutral-700">GitHub Builds</div>
+            </div>
+            <div class="bg-[#FFE66D]/50 neo-border rounded-2xl p-3">
+              <div class="font-display font-bold text-2xl">7.4</div>
+              <div class="text-[11px] font-bold text-neutral-700">B.E. GPA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Featured Projects</h2>
+          <p class="text-neutral-600 font-medium text-sm sm:text-base mt-1">Web utilities &amp; front-end builds from GitHub.</p>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filterPills" role="group" aria-label="Filter projects">
+          <button type="button" onclick="filterProjects('all')" class="filter-btn neo-pill-btn bg-[#82F97B] px-4 py-2 rounded-full text-xs font-bold shrink-0" data-filter="all">All</button>
+          <button type="button" onclick="filterProjects('utility')" class="filter-btn neo-pill-btn bg-white px-4 py-2 rounded-full text-xs font-bold shrink-0" data-filter="utility">Utilities</button>
+          <button type="button" onclick="filterProjects('clone')" class="filter-btn neo-pill-btn bg-white px-4 py-2 rounded-full text-xs font-bold shrink-0" data-filter="clone">UI Clones</button>
+          <button type="button" onclick="filterProjects('webapp')" class="filter-btn neo-pill-btn bg-white px-4 py-2 rounded-full text-xs font-bold shrink-0" data-filter="webapp">Web Apps</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="projectsGrid"></div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION SECTION -->
+    <section id="experience" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Experience &amp; Skills</h2>
+          <p class="text-neutral-600 font-medium text-sm sm:text-base mt-1">Directly synced from my updated 2026 resume.</p>
+        </div>
+        <a href="assets/Dikshant_Arun_Sable_Frontend_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4 hover:text-neutral-600">
+          Download PDF Resume
+          <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="neo-card bg-white rounded-[28px] p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-[#82F97B] neo-border flex items-center justify-center">
+                  <i data-lucide="server" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-lg leading-tight">Branch Server Administrator</h3>
+                  <p class="text-xs font-bold text-neutral-600">WIPRO · Mumbai, Maharashtra</p>
+                </div>
+              </div>
+              <span class="bg-[#FFE66D] neo-border px-3 py-1 rounded-full text-xs font-bold">Aug 2024 – Dec 2026</span>
+            </div>
+            <ul class="space-y-1.5 text-sm text-neutral-700 font-medium list-disc pl-5">
+              <li>Supported branch server infrastructure through routine health checks and operational maintenance.</li>
+              <li>Coordinated server hardware maintenance and BIOS/firmware upgrades following established procedures.</li>
+              <li>Troubleshot hardware, DHCP/DNS, connectivity, and system-availability issues; escalated complex incidents.</li>
+              <li>Supported backup and recovery activities and maintained technical and operational records.</li>
+            </ul>
+          </div>
+
+          <div class="neo-card bg-white rounded-[28px] p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-[#8BE0F7] neo-border flex items-center justify-center">
+                  <i data-lucide="code-2" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-lg leading-tight">Front-End Developer</h3>
+                  <p class="text-xs font-bold text-neutral-600">WIPRO · Mumbai, Maharashtra</p>
+                </div>
+              </div>
+              <span class="bg-[#E3A6FA] neo-border px-3 py-1 rounded-full text-xs font-bold">Jan 2023 – Apr 2024</span>
+            </div>
+            <ul class="space-y-1.5 text-sm text-neutral-700 font-medium list-disc pl-5">
+              <li>Developed responsive web interfaces using HTML5, CSS3, JavaScript, Bootstrap, and React.</li>
+              <li>Translated design concepts and mockups into functional, user-friendly web pages.</li>
+              <li>Built reusable UI components and modular styling to support maintainable front-end development.</li>
+              <li>Integrated RESTful APIs with front-end applications and collaborated using Git &amp; GitHub.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="neo-card bg-[#F3CEAE] rounded-[28px] p-6 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white neo-border flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg">Education</h3>
+            </div>
+            <div>
+              <div class="font-bold text-base">B.E. in Electronics Engineering</div>
+              <div class="text-sm font-medium text-neutral-800">Ramrao Adik Institute of Technology</div>
+              <div class="flex flex-wrap gap-2 mt-2.5">
+                <span class="bg-white neo-border px-3 py-1 rounded-full text-xs font-bold">Aug 2018 – Jul 2022</span>
+                <span class="bg-[#82F97B] neo-border px-3 py-1 rounded-full text-xs font-bold">GPA: 7.4 / 10</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="neo-card bg-white rounded-[28px] p-6 space-y-4">
+            <h3 class="font-display font-bold text-lg">Technical Skills</h3>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>HTML5, CSS3 &amp; JavaScript</span><span>92%</span></div>
+                <div class="w-full h-3 bg-neutral-100 rounded-full neo-border overflow-hidden">
+                  <div class="h-full bg-[#82F97B]" style="width:92%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>React &amp; Bootstrap</span><span>86%</span></div>
+                <div class="w-full h-3 bg-neutral-100 rounded-full neo-border overflow-hidden">
+                  <div class="h-full bg-[#8BE0F7]" style="width:86%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>Git, GitHub, VS Code &amp; Figma</span><span>84%</span></div>
+                <div class="w-full h-3 bg-neutral-100 rounded-full neo-border overflow-hidden">
+                  <div class="h-full bg-[#E3A6FA]" style="width:84%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>Server Admin (DHCP/DNS, Backup)</span><span>88%</span></div>
+                <div class="w-full h-3 bg-neutral-100 rounded-full neo-border overflow-hidden">
+                  <div class="h-full bg-[#FFE66D]" style="width:88%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="neo-card bg-white rounded-[28px] p-6 space-y-2.5">
+            <h3 class="font-display font-bold text-lg">Certifications</h3>
+            <ul class="text-xs sm:text-sm font-medium text-neutral-700 space-y-2">
+              <li class="flex items-start gap-2"><span class="w-2 h-2 mt-1.5 rounded-full bg-[#82F97B] border border-[#111111] shrink-0"></span><span><strong>SoloLearn:</strong> C, Java, HTML5, CSS3, and JavaScript</span></li>
+              <li class="flex items-start gap-2"><span class="w-2 h-2 mt-1.5 rounded-full bg-[#8BE0F7] border border-[#111111] shrink-0"></span><span><strong>IEEE RAIT:</strong> Java, Game Dev, Front-End Web Dev &amp; Flutter</span></li>
+              <li class="flex items-start gap-2"><span class="w-2 h-2 mt-1.5 rounded-full bg-[#E3A6FA] border border-[#111111] shrink-0"></span><span><strong>Wipro Internal:</strong> Server Management &amp; Security Fundamentals</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="bg-[#111111] text-white neo-border neo-shadow rounded-[32px] p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7 space-y-4">
+          <span class="inline-block bg-[#82F97B] text-[#111111] px-3.5 py-1 rounded-full text-xs font-bold">Let's work together</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Have a role or project in mind?</h2>
+          <p class="text-neutral-300 text-sm sm:text-base max-w-lg">
+            Reach out for Front-End Developer roles, UI engineering projects, or technical collaborations. Languages: English (Professional), Hindi &amp; Marathi (Native).
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="copyEmail()" class="neo-pill-btn bg-[#82F97B] text-[#111111] px-5 py-3 rounded-full text-sm font-bold flex items-center gap-2">
+              <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+              sdikshant25@gmail.com
+            </button>
+            <a href="tel:+918657198985" class="neo-pill-btn bg-white text-[#111111] px-5 py-3 rounded-full text-sm font-bold flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4" aria-hidden="true"></i>
+              +91 8657198985
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <a href="https://linkedin.com/in/dikshantsable" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-[#8BE0F7] hover:text-[#111111] border border-white/25 rounded-2xl p-4 flex items-center justify-between transition">
+            <div class="flex items-center gap-3 font-bold text-sm"><i data-lucide="linkedin" class="w-5 h-5" aria-hidden="true"></i> LinkedIn</div>
+            <span class="text-xs font-medium opacity-80">in/dikshantsable ↗</span>
+          </a>
+          <a href="https://github.com/DikshantArunSable" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-[#E3A6FA] hover:text-[#111111] border border-white/25 rounded-2xl p-4 flex items-center justify-between transition">
+            <div class="flex items-center gap-3 font-bold text-sm"><i data-lucide="github" class="w-5 h-5" aria-hidden="true"></i> GitHub</div>
+            <span class="text-xs font-medium opacity-80">DikshantArunSable ↗</span>
+          </a>
+          <a href="https://wa.me/918657198985" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-[#82F97B] hover:text-[#111111] border border-white/25 rounded-2xl p-4 flex items-center justify-between transition">
+            <div class="flex items-center gap-3 font-bold text-sm"><i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i> WhatsApp</div>
+            <span class="text-xs font-medium opacity-80">Chat now ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <footer class="text-center text-xs font-bold text-neutral-500 pt-8 pb-2">
+        © 2026 Dikshant Arun Sable · Andheri East, Mumbai
+      </footer>
+    </section>
+  </main>
+
+  <!-- FLOATING MOBILE BOTTOM NAVIGATION -->
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-white neo-border neo-shadow rounded-full p-1.5 flex items-center gap-1 max-w-[94vw]">
+    <button type="button" class="bottom-nav-item active" data-target="home" aria-label="Home" onclick="navigateTo('home')">
+      <i data-lucide="home" class="w-4 h-4" aria-hidden="true"></i>
+      <span class="nav-label">Home</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-target="projects" aria-label="Projects" onclick="navigateTo('projects')">
+      <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+      <span class="nav-label">Projects</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-target="experience" aria-label="Resume and Experience" onclick="navigateTo('experience')">
+      <i data-lucide="briefcase" class="w-4 h-4" aria-hidden="true"></i>
+      <span class="nav-label">Resume</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-target="contact" aria-label="Contact" onclick="navigateTo('contact')">
+      <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+      <span class="nav-label">Contact</span>
+    </button>
+  </nav>
+
+  <!-- FULL RESUME MODAL -->
+  <div id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div id="resumeModalContent" class="bg-white neo-border neo-shadow rounded-[28px] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 relative">
+      <div class="flex items-start justify-between gap-4 border-b-[1.5px] border-[#111111] pb-4">
+        <div class="flex items-center gap-4">
+          <img src="assets/profile.jpg" alt="Dikshant Arun Sable" width="64" height="64" class="w-16 h-16 rounded-2xl object-cover object-top neo-border" />
+          <div>
+            <h2 id="resumeModalTitle" class="font-display font-bold text-2xl sm:text-3xl leading-tight">Dikshant Arun Sable</h2>
+            <p class="text-sm font-bold text-neutral-700">FRONT-END DEVELOPER</p>
+            <p class="text-xs font-medium text-neutral-600 mt-0.5">Andheri East, Mumbai, India · 8657198985 · sdikshant25@gmail.com</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeResumeModal()" aria-label="Close resume modal" class="w-9 h-9 rounded-full neo-border bg-white hover:bg-[#FFE66D] flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-display font-bold text-sm uppercase tracking-wider bg-[#82F97B] inline-block px-3 py-0.5 rounded-full neo-border">Professional Summary</h3>
+        <p class="text-sm text-neutral-800 leading-relaxed font-medium">
+          Front-End Developer with professional experience building responsive web interfaces using HTML5, CSS3, JavaScript, React, and Bootstrap. Experienced in translating design concepts into user-friendly interfaces, developing reusable UI components, integrating REST APIs, and improving website performance. Also brings IT infrastructure experience in server administration, troubleshooting, and technical operations.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-sm uppercase tracking-wider bg-[#8BE0F7] inline-block px-3 py-0.5 rounded-full neo-border">Professional Experience — WIPRO (Mumbai)</h3>
+        <div class="space-y-1">
+          <div class="flex flex-wrap justify-between font-bold text-sm"><span>Branch Server Administrator</span><span>Aug 2024 – Dec 2026</span></div>
+          <ul class="text-xs sm:text-sm text-neutral-700 list-disc pl-5 space-y-1">
+            <li>Supported branch server infrastructure through routine health checks and operational maintenance.</li>
+            <li>Coordinated server hardware maintenance and BIOS/firmware upgrades while following established procedures.</li>
+            <li>Troubleshot hardware, DHCP/DNS, connectivity, and system-availability issues; escalated complex incidents.</li>
+            <li>Supported backup and recovery activities and maintained technical and operational records.</li>
+          </ul>
+        </div>
+        <div class="space-y-1 pt-2">
+          <div class="flex flex-wrap justify-between font-bold text-sm"><span>Front-End Developer</span><span>Jan 2023 – Apr 2024</span></div>
+          <ul class="text-xs sm:text-sm text-neutral-700 list-disc pl-5 space-y-1">
+            <li>Developed responsive web interfaces using HTML5, CSS3, JavaScript, Bootstrap, and React.</li>
+            <li>Translated design concepts and mockups into functional, user-friendly web pages.</li>
+            <li>Built reusable UI components and modular styling to support maintainable front-end development.</li>
+            <li>Integrated RESTful APIs with front-end applications and collaborated on testing and issue resolution using Git &amp; GitHub.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-[#F3CEAE]/60 neo-border rounded-2xl p-4 space-y-1">
+          <h4 class="font-display font-bold text-sm">Education</h4>
+          <p class="text-xs font-bold">B.E. in Electronics Engineering</p>
+          <p class="text-xs text-neutral-700">Ramrao Adik Institute of Technology</p>
+          <p class="text-xs font-bold mt-1">Aug 2018 – Jul 2022 · GPA: 7.4/10</p>
+        </div>
+        <div class="bg-[#E3A6FA]/40 neo-border rounded-2xl p-4 space-y-1">
+          <h4 class="font-display font-bold text-sm">Additional Info</h4>
+          <p class="text-xs"><strong>Languages:</strong> English (Professional), Hindi, Marathi (Native)</p>
+          <p class="text-xs"><strong>Tools:</strong> Git, GitHub, VS Code, Figma</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-3 pt-2">
+        <a href="assets/Dikshant_Arun_Sable_Frontend_Developer_Resume.pdf" download class="neo-pill-btn bg-[#82F97B] px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i> Download PDF
+        </a>
+        <button type="button" onclick="window.print()" class="neo-pill-btn bg-white px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i> Print
+        </button>
+        <button type="button" onclick="closeResumeModal()" class="neo-pill-btn bg-white px-5 py-2.5 rounded-full text-sm font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-24 left-1/2 -translate-x-1/2 z-[70] hidden bg-[#111111] text-[#82F97B] neo-border px-5 py-2.5 rounded-full text-sm font-bold neo-shadow-sm">
+    Copied to clipboard!
+  </div>
+
+  <script>
+    const projects = [
+      {
+        title: "Any WhatsApp",
+        category: "utility",
+        badge: "Utility · Resume Featured",
+        color: "bg-[#82F97B]",
+        desc: "Web utility to send WhatsApp messages instantly without saving contact numbers.",
+        url: "https://github.com/DikshantArunSable/Any-Whatsapp",
+        icon: "message-square"
+      },
+      {
+        title: "QR Code Generator",
+        category: "utility",
+        badge: "Utility · Resume Featured",
+        color: "bg-[#8BE0F7]",
+        desc: "Web application that generates customizable QR codes directly from URLs.",
+        url: "https://github.com/DikshantArunSable/QR-Code-Generator",
+        icon: "qr-code"
+      },
+      {
+        title: "Flipkart Clone",
+        category: "clone",
+        badge: "UI Clone · Resume Featured",
+        color: "bg-[#FFE66D]",
+        desc: "Responsive front-end e-commerce website replica built with modern layouts.",
+        url: "https://github.com/DikshantArunSable/Flipkart-Clone",
+        icon: "shopping-bag"
+      },
+      {
+        title: "Pinterest UI Clone",
+        category: "clone",
+        badge: "UI Clone",
+        color: "bg-[#E3A6FA]",
+        desc: "Masonry visual discovery grid inspired by Pinterest's clean interface.",
+        url: "https://github.com/DikshantArunSable/Pinterest-UI-Clone",
+        icon: "layout-dashboard"
+      },
+      {
+        title: "Get Weather",
+        category: "webapp",
+        badge: "Web App · API",
+        color: "bg-[#8BE0F7]",
+        desc: "Real-time weather lookup web app powered by REST API integration.",
+        url: "https://github.com/DikshantArunSable/Weather-App",
+        icon: "cloud-sun"
+      },
+      {
+        title: "SuperComputer",
+        category: "webapp",
+        badge: "Web App",
+        color: "bg-[#F3CEAE]",
+        desc: "Interactive web application project showcasing clean front-end engineering.",
+        url: "https://github.com/DikshantArunSable/Super-Computer",
+        icon: "cpu"
+      }
+    ];
+
+    function initIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map(p => `
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="neo-card bg-white rounded-[28px] p-5 flex flex-col justify-between gap-4 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-2xl ${p.color} neo-border flex items-center justify-center">
+                <i data-lucide="${p.icon}" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <span class="bg-neutral-100 neo-border px-3 py-1 rounded-full text-[11px] font-bold">${p.badge}</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl group-hover:underline">${p.title}</h3>
+              <p class="text-sm text-neutral-600 font-medium mt-1 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-neutral-200 text-xs font-bold">
+            <span>View on GitHub</span>
+            <span class="w-7 h-7 rounded-full neo-border flex items-center justify-center bg-white group-hover:bg-[#82F97B] transition">
+              <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+          </div>
+        </a>
+      `).join('');
+      initIcons();
+    }
+
+    function filterProjects(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('bg-[#82F97B]', btn.dataset.filter === filter);
+        btn.classList.toggle('bg-white', btn.dataset.filter !== filter);
+      });
+      renderProjects(filter);
+    }
+
+    function setActiveNav(sectionId) {
+      document.querySelectorAll('.bottom-nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+      document.querySelectorAll('.desktop-nav').forEach(link => {
+        const isActive = link.dataset.section === sectionId;
+        link.classList.toggle('bg-[#82F97B]', isActive);
+        link.classList.toggle('bg-white', !isActive);
+      });
+    }
+
+    function navigateTo(sectionId) {
+      setActiveNav(sectionId);
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const sectionIds = ['home', 'projects', 'experience', 'contact'];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveNav(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 });
+
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    function openResumeModal() {
+      const m = document.getElementById('resumeModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeResumeModal() {
+      const m = document.getElementById('resumeModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('resumeModal').addEventListener('click', (e) => {
+      if (e.target.id === 'resumeModal') closeResumeModal();
+    });
+
+    function copyEmail() {
+      navigator.clipboard.writeText('sdikshant25@gmail.com');
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProjects('all');
+      initIcons();
+    });
+  </script>
+</body>
+</html>
